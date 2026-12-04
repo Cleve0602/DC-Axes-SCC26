@@ -1,0 +1,7 @@
+model,mode,DNS,DHCP,TCP,SSH,Ethernet,score_percent
+135M-Q4,baseline,1,1,1,1,1,50
+135M-Q4,rag,2,1,1,2,2,80
+135M-Q8,baseline,1,0,1,1,1,40
+135M-Q8,rag,2,1,1,1,2,70
+360M-Q4,baseline,1,1,1,2,1,60
+360M-Q4,rag,2,2,1,2,1,80

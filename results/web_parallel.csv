@@ -1,0 +1,5 @@
+question,worker,retrieval_ms,latency_seconds
+What is DHCP?,compute4,2.776,15.987
+What is TCP?,compute3,2.857,13.306
+What is SSH?,compute1,2.922,12.175
+What is DNS?,compute2,2.938,14.434
