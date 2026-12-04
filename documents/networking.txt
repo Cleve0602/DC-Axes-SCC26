@@ -1,0 +1,49 @@
+DNS stands for Domain Name System. DNS resolves domain names to IP addresses.
+
+DHCP stands for Dynamic Host Configuration Protocol. DHCP automatically assigns IP addresses, subnet masks, default gateways and DNS server addresses to client devices.
+
+TCP stands for Transmission Control Protocol. TCP provides reliable and ordered delivery of data.
+
+UDP stands for User Datagram Protocol. UDP provides connectionless communication without guaranteed delivery or ordering.
+
+SSH stands for Secure Shell. SSH provides encrypted remote access to computers.
+
+An IP address is a logical address assigned to a network interface for communication.
+
+A subnet mask identifies the network and host portions of an IPv4 address.
+
+A router forwards packets between different IP networks.
+
+A switch forwards Ethernet frames between devices on a local area network.
+
+The OSI model contains seven layers: Physical, Data Link, Network, Transport, Session, Presentation and Application.
+
+ARP stands for Address Resolution Protocol. ARP resolves IPv4 addresses to MAC addresses on a local network.
+
+A default gateway forwards traffic from a local network to other networks.
+
+HTTP stands for Hypertext Transfer Protocol. It enables communication between web clients and web servers.
+
+HTTPS is HTTP protected by TLS encryption.
+
+LAN stands for Local Area Network. A LAN connects devices within a limited geographical area.
+
+WAN stands for Wide Area Network. A WAN connects networks across large geographical distances.
+
+WLAN stands for Wireless Local Area Network. A WLAN connects devices using wireless communication.
+
+A VLAN is a virtual local area network that logically separates network traffic.
+
+VLAN trunking carries traffic for multiple VLANs over a single link, commonly using IEEE 802.1Q tagging.
+
+NAT stands for Network Address Translation. It translates IP addresses between networks.
+
+Packet loss occurs when transmitted packets fail to reach their intended destination.
+
+An Ethernet cable is a physical network cable used to connect computers, switches, routers and other network devices in a wired network.
+
+Ethernet cables commonly use twisted-pair copper wires and RJ45-style connectors.
+
+Cat5e, Cat6 and Cat6a are categories of Ethernet cabling that support different transmission characteristics and network speeds.
+
+Fiber-optic cables transmit data using light and are suitable for high-speed communication over longer distances.

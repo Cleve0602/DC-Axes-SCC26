@@ -1,0 +1,41 @@
+Linux is an open-source operating system kernel.
+
+The pwd command displays the current working directory.
+
+The ls command lists files and directories.
+
+The mkdir command creates directories.
+
+The cd command changes the current working directory.
+
+The chmod command changes file permissions.
+
+The chown command changes file ownership.
+
+The grep command searches text for matching patterns.
+
+The free command displays system memory information.
+
+The top command displays running processes and
+system resource utilization.
+
+NFS stands for Network File System.
+NFS allows computers to access files stored on
+another computer over a network.
+
+The df command displays filesystem disk space usage.
+
+The ps command displays information about processes.
+
+The kill command sends a signal to a process.
+
+The ping command tests network reachability using
+ICMP echo requests and replies.
+
+The ip addr command displays network interface
+addresses.
+
+The ip route command displays the routing table.
+
+The sudo command allows authorized users to execute
+commands with elevated privileges.
