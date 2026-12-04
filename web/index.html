@@ -1,0 +1,337 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+
+<meta charset="UTF-8">
+
+<meta name="viewport"
+content="width=device-width, initial-scale=1">
+
+<title>CampusGPT - DC Axes</title>
+
+<style>
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    background: #0f172a;
+    color: #e2e8f0;
+    font-family: Arial, sans-serif;
+}
+
+main {
+    max-width: 1000px;
+    margin: auto;
+    padding: 30px 20px;
+}
+
+h1 {
+    color: #60a5fa;
+    font-size: 40px;
+    margin-bottom: 5px;
+}
+
+.subtitle {
+    color: #94a3b8;
+}
+
+.panel {
+    background: #1e293b;
+    border: 1px solid #334155;
+    border-radius: 12px;
+    padding: 24px;
+    margin-top: 20px;
+}
+
+textarea, select, button {
+    width: 100%;
+    padding: 14px;
+    margin-top: 12px;
+    border-radius: 8px;
+    font-size: 16px;
+}
+
+textarea, select {
+    background: #0f172a;
+    color: white;
+    border: 1px solid #475569;
+}
+
+button {
+    background: #2563eb;
+    color: white;
+    border: none;
+    cursor: pointer;
+}
+
+button:disabled {
+    opacity: 0.5;
+}
+
+#answer, #evidence {
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+    line-height: 1.7;
+}
+
+#evidence {
+    color: #bfdbfe;
+}
+
+.metrics {
+    display: grid;
+    grid-template-columns:
+        repeat(auto-fit, minmax(145px, 1fr));
+    gap: 12px;
+}
+
+.metric {
+    background: #0f172a;
+    padding: 15px;
+    border-radius: 8px;
+}
+
+.metric span {
+    color: #60a5fa;
+    display: block;
+    font-size: 23px;
+    margin-top: 8px;
+}
+
+small {
+    color: #94a3b8;
+}
+
+footer {
+    color: #94a3b8;
+    text-align: center;
+    margin: 35px 0;
+}
+
+</style>
+
+</head>
+
+<body>
+
+<main>
+
+<h1>CampusGPT</h1>
+
+<p class="subtitle">
+Offline AI Student Assistant | DC Axes HPC
+</p>
+
+<div class="panel">
+
+<label for="mode">Operating mode</label>
+
+<select id="mode">
+
+<option value="rag">
+RAG-assisted answer
+</option>
+
+<option value="baseline">
+LLM without RAG
+</option>
+
+<option value="retrieval">
+Document retrieval only
+</option>
+
+</select>
+
+<textarea id="question"
+rows="4"
+maxlength="500"
+placeholder="Ask a question about networking or Linux">
+</textarea>
+
+<button id="submit" onclick="askQuestion()">
+Generate answer
+</button>
+
+</div>
+
+<div class="panel">
+
+<h2>Answer</h2>
+
+<div id="answer">
+Your answer will appear here.
+</div>
+
+</div>
+
+<div class="panel">
+
+<h2>Supporting educational material</h2>
+
+<div id="evidence">
+Retrieved references will appear here.
+</div>
+
+</div>
+
+<div class="panel">
+
+<h2>Inference performance</h2>
+
+<div class="metrics">
+
+<div class="metric">
+<small>Total latency</small>
+<span id="latency">--</span>
+</div>
+
+<div class="metric">
+<small>Retrieval time</small>
+<span id="retrieval">--</span>
+</div>
+
+<div class="metric">
+<small>Generation speed</small>
+<span id="speed">--</span>
+</div>
+
+<div class="metric">
+<small>Generated tokens</small>
+<span id="tokens">--</span>
+</div>
+
+<div class="metric">
+<small>Prompt tokens</small>
+<span id="prompt">--</span>
+</div>
+
+<div class="metric">
+<small>Finish reason</small>
+<span id="finish">--</span>
+</div>
+
+</div>
+
+<p id="worker"></p>
+
+</div>
+
+<footer>
+Raspberry Pi Cluster | llama.cpp |
+SmolLM2 | SQLite FTS5
+</footer>
+
+</main>
+
+<script>
+
+async function askQuestion() {
+
+    const button = document.getElementById("submit");
+    const answer = document.getElementById("answer");
+    const evidence = document.getElementById("evidence");
+
+    const question =
+        document.getElementById("question").value.trim();
+
+    const mode =
+        document.getElementById("mode").value;
+
+    if (!question) {
+        answer.textContent = "Please enter a question.";
+        return;
+    }
+
+    button.disabled = true;
+
+    answer.textContent = "Processing your question...";
+    evidence.textContent = "";
+
+    for (const id of [
+        "latency", "retrieval", "speed",
+        "tokens", "prompt", "finish"
+    ]) {
+        document.getElementById(id).textContent = "--";
+    }
+
+    document.getElementById("worker").textContent = "";
+
+    try {
+
+        const response = await fetch("/ask", {
+
+            method: "POST",
+
+            headers: {
+                "Content-Type": "application/json"
+            },
+
+            body: JSON.stringify({
+                question: question,
+                mode: mode
+            })
+        });
+
+        const data = await response.json();
+
+        if (data.error) {
+            answer.textContent = data.error;
+            return;
+        }
+
+        answer.textContent = data.answer;
+
+        evidence.textContent = data.evidence?.length
+            ? data.evidence.map(e =>
+                "Document: " + e.document +
+                "\nChunk: " + e.chunk +
+                "\n\n" + e.content
+              ).join("\n\n----------------\n\n")
+            : "No retrieved educational material.";
+
+        document.getElementById("latency").textContent =
+            data.total_seconds != null
+            ? data.total_seconds.toFixed(3) + " s"
+            : "N/A";
+
+        document.getElementById("retrieval").textContent =
+            (data.retrieval_ms ?? 0) + " ms";
+
+        document.getElementById("speed").textContent =
+            data.timings?.predicted_per_second != null
+            ? data.timings.predicted_per_second.toFixed(2)
+              + " t/s"
+            : "N/A";
+
+        document.getElementById("tokens").textContent =
+            data.usage?.completion_tokens ?? 0;
+
+        document.getElementById("prompt").textContent =
+            data.usage?.prompt_tokens ?? 0;
+
+        document.getElementById("finish").textContent =
+            data.finish_reason ?? "N/A";
+
+        document.getElementById("worker").textContent =
+            "Processing node: " + (data.worker ?? "N/A");
+
+    } catch (error) {
+
+        answer.textContent =
+            "Unable to communicate with CampusGPT.";
+
+    } finally {
+
+        button.disabled = false;
+
+    }
+
+}
+
+</script>
+
+</body>
+</html>
