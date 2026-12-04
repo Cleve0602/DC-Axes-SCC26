@@ -12,21 +12,8 @@ Evaluate deployment feasibility on legacy hardware, quantify the effects of mode
 
 ## System architecture
 
-```mermaid
-flowchart TD
-  U[Student browser] <-->|SSH tunnel / HTTP| H[Head node: web app and worker queue]
-  H <-->|retrieve passages| R[Compute5: SQLite FTS5]
-  H <-->|independent requests| W1[Compute1: llama-server]
-  H <--> W2[Compute2: llama-server]
-  H <--> W3[Compute3: llama-server]
-  H <--> W4[Compute4: llama-server]
-  N[(Shared NFS home)] --- H
-  N --- R
-  N --- W1
-  N --- W2
-  N --- W3
-  N --- W4
-```
+<img width="1600" height="738" alt="WhatsApp Image 2026-12-04 at 20 55 12" src="https://github.com/user-attachments/assets/6b9be257-8141-464d-bcfa-b8007300ea8c" />
+
 
 Six Cortex-A53 quad-core boards (1.2 GHz maximum), 24 total CPU cores; 16 inference cores; workers have 906 MiB usable RAM and no swap. Head: Ubuntu 26.10; workers: Ubuntu 25.10; AArch64. The supplied physical cluster was configured and verified remotely. NFS shares project files, not RAM. Private HTTP services must not be exposed to the public internet.
 
